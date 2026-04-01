@@ -2,24 +2,20 @@
 
 namespace Database\Seeders;
 
-use App\Models\User;
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
+use App\Models\Role;   // <-- importar a model Role
+use App\Models\User;   // <-- importar a model User
 
 class DatabaseSeeder extends Seeder
 {
-    use WithoutModelEvents;
-
-    /**
-     * Seed the application's database.
-     */
     public function run(): void
     {
-        // User::factory(10)->create();
+        // Seed as roles
+        Role::create(['name' => 'admin', 'level' => 3]);
+        Role::create(['name' => 'support', 'level' => 2]);
+        Role::create(['name' => 'user', 'level' => 1]);
 
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
-        ]);
+        // Cria usuários de teste
+        User::factory(10)->create();
     }
 }
